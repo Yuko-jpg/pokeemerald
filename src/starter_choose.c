@@ -23,6 +23,7 @@
 #include "window.h"
 #include "constants/songs.h"
 #include "constants/rgb.h"
+#include "random.h"
 
 #define STARTER_MON_COUNT   3
 
@@ -112,9 +113,9 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
 
 static const u16 sStarterMon[STARTER_MON_COUNT] =
 {
-    SPECIES_TREECKO,
+    SPECIES_CHARMANDER,
     SPECIES_TORCHIC,
-    SPECIES_MUDKIP,
+    SPECIES_CYNDAQUIL,
 };
 
 static const struct BgTemplate sBgTemplates[3] =
@@ -350,8 +351,12 @@ static const struct SpriteTemplate sSpriteTemplate_StarterCircle =
 // .text
 u16 GetStarterPokemon(u16 chosenStarterId)
 {
-    if (chosenStarterId > STARTER_MON_COUNT)
+    if (chosenStarterId >= STARTER_MON_COUNT)
         chosenStarterId = 0;
+
+    if (chosenStarterId == 0 && VarGet(VAR_STARTER_MON_VARIANT) == 1)
+        return SPECIES_CUBONE;
+
     return sStarterMon[chosenStarterId];
 }
 
@@ -377,6 +382,7 @@ void CB2_ChooseStarter(void)
     u8 spriteId;
 
     SetVBlankCallback(NULL);
+    *GetVarPointer(VAR_STARTER_MON_VARIANT) = Random() % 2;
 
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     SetGpuReg(REG_OFFSET_BG3CNT, 0);

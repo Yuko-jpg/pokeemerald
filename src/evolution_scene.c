@@ -33,6 +33,7 @@
 #include "constants/songs.h"
 #include "constants/rgb.h"
 #include "constants/items.h"
+#include "constants/pokemon.h"
 
 extern struct Evolution gEvolutionTable[][EVOS_PER_MON];
 
@@ -164,6 +165,7 @@ static void CB2_BeginEvolutionScene(void)
 #define tLearnMoveNoState   data[8]
 #define tEvoWasStopped      data[9]
 #define tPartyId            data[10]
+#define tEvolutionMoveTried data[11]
 
 #define TASK_BIT_CAN_STOP       (1 << 0)
 #define TASK_BIT_LEARN_MOVE     (1 << 7)
@@ -296,6 +298,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     gTasks[id].tCanStop = canStopEvo;
     gTasks[id].tLearnsFirstMove = TRUE;
     gTasks[id].tEvoWasStopped = FALSE;
+    gTasks[id].tEvolutionMoveTried = FALSE;
     gTasks[id].tPartyId = partyId;
 
     memcpy(&sEvoStructPtr->savedPalette, &gPlttBufferUnfaded[BG_PLTT_ID(2)], sizeof(sEvoStructPtr->savedPalette));
@@ -510,6 +513,7 @@ void TradeEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, u8 preEvoSprit
     gTasks[id].tPostEvoSpecies = postEvoSpecies;
     gTasks[id].tLearnsFirstMove = TRUE;
     gTasks[id].tEvoWasStopped = FALSE;
+    gTasks[id].tEvolutionMoveTried = FALSE;
     gTasks[id].tPartyId = partyId;
 
     gBattle_BG0_X = 0;
@@ -628,6 +632,26 @@ enum {
 
 // Task data from CycleEvolutionMonSprite
 #define tEvoStopped data[8]
+
+static u16 TryLearningEvolutionLightMove(struct Pokemon *mon, u8 taskId)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+
+    if (gTasks[taskId].tEvolutionMoveTried)
+        return MOVE_NONE;
+
+    gTasks[taskId].tEvolutionMoveTried = TRUE;
+    if (gTasks[taskId].tEvoWasStopped || species != gTasks[taskId].tPostEvoSpecies)
+        return MOVE_NONE;
+
+    if (gSpeciesInfo[species].types[0] != TYPE_LIGHT
+     && gSpeciesInfo[species].types[1] != TYPE_LIGHT
+     && gSpeciesInfo[species].type3 != TYPE_LIGHT + 1)
+        return MOVE_NONE;
+
+    gMoveToLearn = MOVE_MORNING_SUN;
+    return GiveMoveToMon(mon, gMoveToLearn);
+}
 
 static void Task_EvolutionScene(u8 taskId)
 {
@@ -773,6 +797,9 @@ static void Task_EvolutionScene(u8 taskId)
         if (!IsTextPrinterActive(0))
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
+            if (var == MOVE_NONE)
+                var = TryLearningEvolutionLightMove(mon, taskId);
+
             if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
             {
                 u8 nickname[POKEMON_NAME_BUFFER_SIZE];
@@ -1192,6 +1219,9 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (!IsTextPrinterActive(0) && IsFanfareTaskInactive() == TRUE)
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
+            if (var == MOVE_NONE)
+                var = TryLearningEvolutionLightMove(mon, taskId);
+
             if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
             {
                 u8 nickname[POKEMON_NAME_BUFFER_SIZE];

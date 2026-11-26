@@ -1575,9 +1575,10 @@ SootopolisCity_Text_TryingMeaninglessToPokemon:
 	.string "to its normal state…\p"
 	.string "Haha…\n"
 	.string "Hahaha…\p"
-	.string "Maybe what we were trying to do was\n"
-	.string "something small, even meaningless,\l"
-	.string "to POKéMON…$"
+	.string "I hoped to guide KYOGRE's power\n"
+	.string "toward justice.\p"
+	.string "But a good cause can't justify\n"
+	.string "putting everyone in danger…$"
 
 SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
 	.string "STEVEN: Those POKéMON fighting…\n"
@@ -1640,10 +1641,10 @@ SootopolisCity_Text_HaventYouScaledSkyPillar:
 
 SootopolisCity_Text_AquaMagmaDidntMeanHarm:
 	.string "WALLACE: {PLAYER}{KUN}…\p"
-	.string "The leaders of TEAM MAGMA and AQUA,\n"
-	.string "I don't think they meant harm.\p"
-	.string "It wouldn't hurt to hear what they\n"
-	.string "have to say for themselves.$"
+	.string "The TEAM MAGMA and AQUA leaders\n"
+	.string "believed their cause was right.\p"
+	.string "But they put HOENN in danger.\n"
+	.string "They must answer for this.$"
 
 SootopolisCity_Text_ThankYouForHelpAcceptThis:
 	.string "WALLACE: {PLAYER}{KUN}…\n"

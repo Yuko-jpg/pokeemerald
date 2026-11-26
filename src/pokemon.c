@@ -5549,7 +5549,14 @@ u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mode, u16 evolutionItem)
                 break;
             case EVO_LEVEL:
                 if (gEvolutionTable[species][i].param <= level)
+                {
                     targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                    if (species == SPECIES_CUBONE
+                     && gMain.inBattle
+                     && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                     && friendship >= FRIENDSHIP_EVO_THRESHOLD)
+                        targetSpecies = SPECIES_CHARMELEON;
+                }
                 break;
             case EVO_LEVEL_ATK_GT_DEF:
                 if (gEvolutionTable[species][i].param <= level)

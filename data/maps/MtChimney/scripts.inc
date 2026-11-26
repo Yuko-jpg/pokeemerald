@@ -518,12 +518,11 @@ MtChimney_EventScript_SawyerRematch::
 	end
 
 MtChimney_Text_MeteoriteWillActivateVolcano:
-	.string "The power contained in the METEORITE…\p"
-	.string "By amplifying its power with this\n"
-	.string "machine, MT. CHIMNEY's volcanic\l"
-	.string "activity will instantly intensify…\p"
-	.string "Its energy will grow deep inside\n"
-	.string "the crater and…\l"
+	.string "The METEORITE's power…\p"
+	.string "We'll make MT. CHIMNEY erupt\n"
+	.string "and punish defiance in HOENN.\p"
+	.string "Fear will make them obey\n"
+	.string "GROUDON…\n"
 	.string "Fufufu…$"
 
 MtChimney_Text_MaxieIntro:
@@ -538,16 +537,14 @@ MtChimney_Text_MaxieIntro:
 	.string "Humph! So you're thinking of\n"
 	.string "interfering with us, TEAM MAGMA?\p"
 	.string "Now you listen.\n"
-	.string "Long ago, living things used the\l"
-	.string "land to live and grow.\p"
-	.string "That is why land is all important!\n"
-	.string "It is the cradle of all!\p"
-	.string "That is why TEAM MAGMA is dedicated\n"
-	.string "to the expansion of the land mass.\p"
-	.string "It is for further advancement of\n"
-	.string "humankind and POKéMON!\p"
-	.string "And for that, we need the power of\n"
-	.string "what sleeps within this mountain…\p"
+	.string "TEAM MAGMA, the DARKS, will\n"
+	.string "make all HOENN obey.\p"
+	.string "No choices. No freedom.\n"
+	.string "Only order enforced by fear.\p"
+	.string "GROUDON is the true leader of\n"
+	.string "the DARKS. I command its power.\p"
+	.string "The METEORITE will awaken it…\n"
+	.string "and this war will be ours!\p"
 	.string "Oh! There was no need for you to\n"
 	.string "learn that much.\p"
 	.string "But, no matter!\n"
@@ -585,26 +582,25 @@ MtChimney_Text_TabithaPostBattle:
 	.string "Hehehe…$"
 
 MtChimney_Text_Grunt2Intro:
-	.string "We of TEAM MAGMA are working hard for\n"
-	.string "everyone's sake.\p"
-	.string "Like, if that thing's power made more\n"
-	.string "land, there'd be more places to live.\p"
-	.string "Everyone'd be happy!$"
+	.string "TEAM MAGMA will bring order to\n"
+	.string "HOENN, whether they like it\n"
+	.string "or not.\p"
+	.string "GROUDON's power will make them\n"
+	.string "understand who's in charge!$"
 
 MtChimney_Text_Grunt2Defeat:
 	.string "Hunh?\n"
 	.string "What do you mean I lost?$"
 
 MtChimney_Text_Grunt2PostBattle:
-	.string "Our BOSS says, “It will make everyone\n"
-	.string "happy.”\p"
-	.string "But why does everyone keep getting\n"
-	.string "in our way?$"
+	.string "The BOSS says they'll thank us\n"
+	.string "once GROUDON rules them all.\p"
+	.string "Why won't they just obey?$"
 
 MtChimney_Text_Grunt1Intro:
-	.string "If there were more land, I'd be able\n"
-	.string "to get a big house of my own!\p"
-	.string "I'm going to build it on hardened lava!$"
+	.string "When GROUDON rules HOENN, nobody\n"
+	.string "will dare tell me what to do!\p"
+	.string "That's TEAM MAGMA's promise!$"
 
 MtChimney_Text_Grunt1Defeat:
 	.string "My dream of a big house…$"
@@ -622,8 +618,8 @@ MtChimney_Text_MeteoritesPackAmazingPower:
 
 MtChimney_Text_YouBetterNotMessWithUs:
 	.string "You'd better not mess with us!\p"
-	.string "We're trying to awaken that thing\n"
-	.string "for the benefit of everyone!$"
+	.string "We're helping GROUDON crush\n"
+	.string "all who defy our rule!$"
 
 MtChimney_Text_AquasNameSimilar:
 	.string "We're TEAM MAGMA!\p"
@@ -636,7 +632,7 @@ MtChimney_Text_DouseThemInFire:
 	.string "Douse them in fire!$"
 
 MtChimney_Text_KeepMakingMoreLand:
-	.string "We're going to keep making more land!$"
+	.string "HOENN will bow to GROUDON!$"
 
 MtChimney_Text_Bufoh:
 	.string "Bufoh!$"
@@ -644,12 +640,12 @@ MtChimney_Text_Bufoh:
 MtChimney_Text_ArchieGoStopTeamMagma:
 	.string "ARCHIE: Grr, {PLAYER}!\n"
 	.string "I should've guessed you'd show up!\p"
-	.string "See for yourself what the fanatics\n"
-	.string "of TEAM MAGMA are up to!\p"
-	.string "They're trying to inject the stolen\n"
-	.string "METEORITE's power into the volcano!\p"
-	.string "Doing something like that will cause\n"
-	.string "the volcano's eruption!$"
+	.string "See what MAGMA plans to do next!\p"
+	.string "They'll make the volcano erupt\n"
+	.string "to frighten everyone into\n"
+	.string "submission!\p"
+	.string "We'll fight for their freedom!\n"
+	.string "Come on, let's stop them!$"
 
 MtChimney_Text_ArchieIHaveMyHandsFull:
 	.string "ARCHIE: Grrr…\p"
@@ -661,8 +657,10 @@ MtChimney_Text_ArchieIHaveMyHandsFull:
 MtChimney_Text_ArchieThankYou:
 	.string "ARCHIE: {PLAYER}!\n"
 	.string "Thank you!\p"
-	.string "With your help, we thwarted TEAM\n"
-	.string "MAGMA's destructive plan!\p"
+	.string "With your help, we stopped\n"
+	.string "MAGMA's attack on HOENN!\p"
+	.string "TEAM AQUA fights so people and\n"
+	.string "POKéMON can live free and safe.\p"
 	.string "But… You…\n"
 	.string "Whose side are you on?\p"
 	.string "Ah, it doesn't matter.\p"
@@ -675,8 +673,8 @@ MtChimney_Text_MagmaOutnumbersUs:
 	.string "We can't keep up with them!$"
 
 MtChimney_Text_LessHabitatForWaterPokemon:
-	.string "If they expand the land, there'll be\n"
-	.string "less habitats for WATER POKéMON!$"
+	.string "TEAM AQUA stands with all who\n"
+	.string "refuses to live under GROUDON!$"
 
 MtChimney_Text_MagmasNameSimilar:
 	.string "We're TEAM AQUA!\p"
@@ -827,4 +825,3 @@ MtChimney_Text_SawyerRematchDefeat:
 MtChimney_Text_SawyerPostRematch:
 	.string "Actually, it really is hot here.\n"
 	.string "I'm overdressed for these parts.$"
-
